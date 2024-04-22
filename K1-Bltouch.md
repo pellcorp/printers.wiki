@@ -55,3 +55,4 @@ sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/kl
 
 - On the D3vil Design discord, there is a document by Fernando titled instructions_for_connecting_the_bl_2.docx
 
+- https://www.youtube.com/watch?v=x8IswCfezDc
