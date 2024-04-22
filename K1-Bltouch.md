@@ -12,23 +12,46 @@ The startup process which requires heating up, wiping, cooling, levelling takes 
 
 ## What hardware do I need?
 
-You need a 3D Print, 2 x M2 x 12mm screws, a bltouch and some bltouch mounting screws, a cr touch cable and some patience.
+- 1 x Mounting Adapter: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
+- 2 x M2 * 12mm screws
+- 1 x CR Touch cable or custom-made cable: https://www.amazon.com/dp/B0BKPFY24M
+- 1 x bltouch and mounting screws
 
-You can use this model: https://www.printables.com/model/666186, i printed it in ABS, just because i could, im not sure whether its required, but it seems like a good idea to print it in something heat resistant.
+I printed the model in ABS, according to the instructions on the printables page without supports.   I do not know if ABS is required, but I have a printer setup for abs so it was easy to do.
 
 ## Do I need to root my k1?
 
-You rooting your K1 is a prerequisite and this is easiest explained by going to https://github.com/Guilouz/Creality-K1-Series
+Rooting your K1 is a prerequisite and this is easiest explained by going to https://github.com/Guilouz/Creality-K1-Series
 
 ## Klipper configuration
 
 This can be done with the default version of klipper on the printer.
 
-There are a bunch of changes you need to make to klipper, including a couple of new python files that need to be copied to the klipper/klippy/extras directory, the klipper/mcu.py needs a change and you need to change the printer.cfg file.
+### Grab curl with SSL enabled
+
+For whatever reason the k1 has wget and curl which don't always seem to properly support SSL, I don't honestly understand in what cases this works and it does not, but I have just made my life easier and get the guppyscreen curl version which is built with ssl and then you can download all the things without an issue, so run this from your terminal:
+
+```
+wget -q --no-check-certificate https://raw.githubusercontent.com/ballaswag/k1-discovery/main/bin/curl -O /tmp/curl
+chmod +x /tmp/curl
+```
+
+## Download some klipper files
+
+```
+/tmp/curl -s -L "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/bltouch.py" -o /usr/share/klipper/klippy/extras/bltouch.py
+/tmp/curl -s -L "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/screws_tilt_adjust.py" -o /usr/share/klipper/klippy/extras/screws_tilt_adjust.py
+```
+
+## Fix bltouch timeout issue
+
+```
+sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/klippy/mcu.py
+```
 
 ## References
 
 - All the information for this mod, I got from the D3Vil Design Discord, which you can get an invite to https://discord.gg/mr5JcCE5, and the mod topic is https://discord.com/channels/1154500511777693819/1181890048933773312
 
-- The basics are documented in the discord, there is a document by Fernando titled instructions_for_connecting_the_bl_2.docx, I used this as the basis of my work
+- On the D3vil Design discord, there is a document by Fernando titled instructions_for_connecting_the_bl_2.docx
 
