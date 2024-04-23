@@ -20,7 +20,7 @@ I printed the model in ABS, according to the instructions on the printables page
 
 ## Do I need to root my k1?
 
-Rooting your K1 is a prerequisite and this is easiest explained by going to https://github.com/Guilouz/Creality-K1-Series
+Rooting your K1 is a prerequisite and this is easiest explained by going to https://guilouz.github.io/Creality-K1-Series/
 
 # Klipper configuration
 
