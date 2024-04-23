@@ -47,11 +47,14 @@ chmod +x /tmp/curl
 
 ### Extra python files
 
-You need the bltouch.py at least, the screws_tilt_adjust.py is needed to use the very helpful screw tilt adjust diagnostic tool to check your is trammed, but its not compulsory.
+You need the bltouch.py at least, the screws_tilt_adjust.py is needed to use the very helpful screw tilt adjust diagnostic tool to check your is trammed, but its not compulsory.   The axis_twist_compensation.py is required to fix any issues on the x axis due to the offset of the probe, I myself have not had a chance to run it, I don't know what is involved.
+
+https://www.klipper3d.org/Axis_Twist_Compensation.html
 
 ```
 /tmp/curl -s -L "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/bltouch.py" -o /usr/share/klipper/klippy/extras/bltouch.py
 /tmp/curl -s -L "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/screws_tilt_adjust.py" -o /usr/share/klipper/klippy/extras/screws_tilt_adjust.py
+/tmp/curl -s -L "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/axis_twist_compensation.py" -o /usr/share/klipper/klippy/extras/axis_twist_compensation.py
 ```
 
 ### Fix bltouch timeout issue
