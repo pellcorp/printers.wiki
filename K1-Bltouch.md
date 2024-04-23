@@ -20,11 +20,19 @@ I printed the model in ABS, according to the instructions on the printables page
 
 ## Do I need to root my k1?
 
-Rooting your K1 is a prerequisite and this is easiest explained by going to https://guilouz.github.io/Creality-K1-Series/
+Rooting your K1 is a prerequisite:
+
+https://guilouz.github.io/Creality-K1-Series/firmwares/install-and-update-rooted-firmware/#enable-root-access
+
+# Install moonraker and fluidd or mailsail
+
+In order to make it possible to print from orcaslicer and edit printer.cfg files from a browser you need to install moonraker and fluidd or mainsail, you can do this via the Guilouz Helper script, check it out:
+
+https://guilouz.github.io/Creality-K1-Series/helper-script/helper-script-installation/
 
 # Klipper configuration
 
-This can be done with the default version of klipper on the printer.
+There are a bunch of changes required for klipper, both config but also adding a couple of new python files and modifying one python file.
 
 ## Python stuff
 
