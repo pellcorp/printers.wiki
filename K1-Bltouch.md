@@ -1,12 +1,13 @@
 # What is this about?
 
-The K1 has a cr touch mount point and a port on the nozzle pcb for a touch probe, luckily with a 3d print, a bltouch also works, and you can use a touch probe a bltouch instead of prtouch.
+The K1 has a cr touch mount point and a port on the nozzle pcb for a touch probe.   With a 3d print, a bltouch also works.
 
-The prtouch uses the nozzle for levelling and order to do accurate levelling, you need to heat the nozzle up, wipe the nozzle, then cool it down so it does not ooze and then do the levelling.
 
 # Why would you do this?
 
-The startup process which requires heating up, wiping, cooling, levelling takes a long time, and I suspect the cooler nozzle might actually lead to some discrepancies in the levelling data too.   The prtouch code in the creality klipper fork is a binary blob, its not open source so we can't even modify and tweak it, the binary blob also seems to rely on a specific order of gcode commands too, so trying to modify the custom macros and gcode_macro.cfg files is very frustrating, in the end I grew tired of this quagmire of creality gcode and longed for something easier.
+By default on a k1, the nozzle and strain guages are used for leveling.  In order to do accurate leveling, you need to heat the nozzle up, wipe the nozzle, cool the nozzle down so it does not ooze and then do the leveling.    This process takes a long time, and I suspect the cooler nozzle might actually lead to some discrepancies in the levelling data too.   
+
+Much of the prtouch code in the creality klipper fork is not open source so we can't modify and tweak it.  The binary blob also seems to rely on a specific order of gcode commands too, so trying to modify the custom macros and gcode_macro.cfg files is very frustrating.
 
 # What hardware do I need?
 
@@ -29,14 +30,16 @@ This can be done with the default version of klipper on the printer.
 
 ### Grab curl with SSL enabled
 
-For whatever reason the k1 has wget and curl which don't always seem to properly support SSL, I don't honestly understand in what cases this works and it does not, but I have just made my life easier and get the guppyscreen curl version which is built with ssl and then you can download all the things without an issue, so run this from your terminal:
+For whatever reason the k1 has wget and curl which don't always seem to properly support SSL, I don't understand in what cases this works not, but it is easy enough to get guppyscreen version of curl which is built with ssl.  Then you can download all the things without an issue, so run this from your terminal:
 
 ```
 wget -q --no-check-certificate https://raw.githubusercontent.com/ballaswag/k1-discovery/main/bin/curl -O /tmp/curl
 chmod +x /tmp/curl
 ```
 
-### Downloads
+### Extra python files
+
+You need the bltouch.py at least, the screws_tilt_adjust.py is needed to use the very helpful screw tilt adjust diagnostic tool to check your is trammed, but its not compulsory.
 
 ```
 /tmp/curl -s -L "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/bltouch.py" -o /usr/share/klipper/klippy/extras/bltouch.py
@@ -45,11 +48,13 @@ chmod +x /tmp/curl
 
 ### Fix bltouch timeout issue
 
+Due to the fact the bltouch is connected to the tool head pcb, there is the potential for a timeout to occur, its easy enough to fix this with the following command, unfortunately klipper does not expose this as a config property!
+
 ```
 sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/klippy/mcu.py
 ```
 
-After this you need to restart klipper, which you can do with:
+You need to restart klipper for the python changes to take affect:
 
 ```
 /etc/init.d/S55klipper_service stop
@@ -58,11 +63,11 @@ After this you need to restart klipper, which you can do with:
 
 ## printer.cfg changes
 
-We need to make some changes to your printer.cfg, which you can do from mainsail or fluidd
+Some changes are required to printer.cfg, this can be done from mainsail or fluidd, or if you are inclined from the command line.
 
 ### Remove sections
 
-You need to comment out or delete the **[prtouch_v2]** and **[bedmesh]** sections, I would just comment them out (put a # in front of each line)
+Comment out or delete the **[prtouch_v2]** and **[bedmesh]** sections
 
 ### Add sections
 
@@ -78,11 +83,11 @@ y_offset: 25.25
 z_offset: 1.925
 speed: 5
 lift_speed: 5
-samples:3
+samples: 3
 probe_with_touch_mode: true
 samples_result: average
 stow_on_each_sample: false
-samples_tolerance: 0.01
+samples_tolerance: 0.1
 samples_tolerance_retries: 5
 sample_retract_dist: 3
 ```
@@ -100,9 +105,11 @@ algorithm: bicubic
 bicubic_tension: 0.1
 ```
 
+**Note:** These are the defaults as taken from the discord, but if you need to do a large print probing the bad, even with adaptive bed mesh is going to take longer than the old prtouch code, so you should experiment with **probe_count**, **speed**, **lift_speed** and **samples**.  There is a trade off between speed and accuracy, I actually have changed the speed and lift_speed to 10, samples to 2, and probe count to 6,6, but you need to experiment to find the optimal combination for your use case.
+
 ### Modify sections
 
-In the **[stepper_z]**, you need to replace the **endstop_pin: tmc2209_stepper_z:virtual_endstop** with **endstop_pin: probe:z_virtual_endstop** and disable the position_endstop, so it should look like this:
+In the **[stepper_z]**, you need to replace the **endstop_pin: tmc2209_stepper_z:virtual_endstop** with **endstop_pin: probe:z_virtual_endstop** and disable the **position_endstop**, so it should look like this:
 
 ```
 [stepper_z]
@@ -112,7 +119,7 @@ enable_pin: !PC3
 microsteps: 16
 rotation_distance:8
 gear_ratio: 64:20
-#endstop_pin: tmc2209_stepper_z:virtual_endstop# PA15   #probe:z_virtual_endstop
+#endstop_pin: tmc2209_stepper_z:virtual_endstop
 endstop_pin: probe:z_virtual_endstop
 #position_endstop: 0
 position_max: 255
@@ -144,3 +151,7 @@ You need to do z offset, use the Calibrate Probe tool from Fluidd or Mainsail fo
 - On the D3vil Design discord, there is a document by Fernando titled instructions_for_connecting_the_bl_2.docx
 
 - https://www.youtube.com/watch?v=x8IswCfezDc
+
+# Special Thanks
+
+Special thanks to everyone in the mod discord, but special thanks to Mr.Ferro, Fernando, StarCom, Dramler and ZeyHex for their investigation of pins and recommended config.
