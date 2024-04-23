@@ -27,3 +27,7 @@ Originally I did this via Guilouz script, but now I do it via my installation sc
 
 
 TODO - lots of steps to document!
+
+# References
+
+- https://www.reddit.com/r/crealityk1/comments/1c9nqem/massive_amount_of_writes_to_the_internal_emmc/
