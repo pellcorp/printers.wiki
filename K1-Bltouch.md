@@ -136,6 +136,10 @@ Comment out the **CX_NOZZLE_CLEAR** in the **START_PRINT** gcode macro.
 
 ## Guilouz Helper Script changes
 
+if you applied the fan control feature from Guilouz script, you now need to comment it out :-)
+
+https://guilouz.github.io/Creality-K1-Series/helper-script/nozzle-cleaning-fan-control/
+
 You need to disable the **[prtouch_v2_fan]** section
 
 Restart klipper from fluidd or mainsail for all these changes
