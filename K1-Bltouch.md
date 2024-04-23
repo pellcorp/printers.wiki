@@ -115,10 +115,31 @@ probe_count: 12,12
 algorithm: bicubic
 bicubic_tension: 0.1
 ```
-
 **Note:** These are the defaults as taken from the discord, but if you need to do a large print probing the bad, even with adaptive bed mesh is going to take longer than the old prtouch code, so you should experiment with **probe_count**, **speed**, **lift_speed** and **samples**.  There is a trade off between speed and accuracy, I actually have changed the speed and lift_speed to 10, samples to 2, and probe count to 6,6, but you need to experiment to find the optimal combination for your use case.
 
+
+#### Screw Tilt Adjust Configuration
+
+As a diagnostic, I added screw tilt adjust config so I can easily determine if my z axis is skewed, you need to add a config section:
+
+```
+[screws_tilt_adjust]
+screw1: 25,-5
+screw1_name: front left screw
+screw2: 195,-5
+screw2_name: front right screw
+screw3: 195,165
+screw3_name: rear right screw
+screw4: 25,165
+screw4_name: rear left screw
+speed: 100
+horizontal_move_z: 5
+screw_thread: CW-M4
+```
+
 ### Modify sections
+
+#### Z Axis configuration
 
 In the **[stepper_z]**, you need to replace the **endstop_pin: tmc2209_stepper_z:virtual_endstop** with **endstop_pin: probe:z_virtual_endstop** and disable the **position_endstop**, so it should look like this:
 
@@ -135,6 +156,14 @@ endstop_pin: probe:z_virtual_endstop
 #position_endstop: 0
 position_max: 255
 position_min: -5
+```
+
+## Y Axis tweaks to avoid bltouch crashing into the z screw
+
+In the **[stepper_y]** section I modified the **position_max** to avoid the probe crashing into the z-rod, I actually reduced the area I can print by 4mm, is a reasonable trade off, I figured this out by slowly, 1mm at a time moving the print head back towards the back, while having it positioned in the middle of the x axis, and I arrived at a change of:
+
+```
+position_max: 215
 ```
 
 ## gcode_macro.cfg changes
