@@ -43,7 +43,7 @@ https://www.printables.com/model/637754-ender-3-v3-se-lightweight-fan-shroud/com
 
 I am planning to replace the simplistic fan shroud (which has pretty poor cooling at speeds)
 
-I am currently printing this model https://www.printables.com/model/910918-ender3-v3-seke-dual-4010-blower-shroud-for-k1-hote so I can use a spare k1 hotend (I upgraded my k1 to use triangle labs OT hotend), dual 4010 part cooling and a single 4010 hotend fan, I had all these parts as spares.
+I am now using this https://www.printables.com/model/910918-ender3-v3-seke-dual-4010-blower-shroud-for-k1-hote
 
 ## 30t Timing Pulley
 
